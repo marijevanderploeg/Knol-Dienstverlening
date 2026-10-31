@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijn Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border-bottom: 1px solid #ddd;
+            padding: 0 40px;
+            
+        }
+
+        /* Logo */
+        .logo img {
+            position: absolute;
+            left: 40px; /* Pas aan naar je eigen logo */
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+      /* Menu */
+        nav {
+            margin-left: 20px; 
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 55px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #000;
+        }
+
+        .button {
+            position: absolute;
+            right: 50px;
+            transform: translateY(-20px);
+            background-color: black;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s ease;
+            margin-right: 20px;
+        }
+
+        .button:hover {
+            background-color: #555;
+        }
+       
+
+        /* Banner Sectie */
+        .banner {
+            height: 400px;
+            background-image: url(Extra/Home\ banner.JPEG);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        /* Donkere overlay zodat de tekst beter zichtbaar is */
+        .banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.45);
+            z-index: 1;
+        }
+
+        /* Tekst + Knop */
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            
+        }
+        .banner-content H1 {
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            white-space: nowrap;
+            color: white;
+        }
+        .banner-content p {
+            font-size: 26px;
+            margin-bottom: 25px;
+            
+        }
+
+        /* Knop 8 */
+        .banner-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: white;
+            color: black;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: 0.35 ease;
+        }
+        .banner-button:hover {
+            background-color: #e5e5e5;
+        }
+
+        .intro {
+            padding: 50px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .intro h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .intro p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #222;
+        }
+        .services {
+            padding: 30px 20px;
+            background-color: white;
+        }
+        .services-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .services h2 {
+            text-align: left;
+            font-size: 32px;
+            margin-bottom: 50px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 4px;
+            box-sizing: border-box;
+
+        }
+        .services-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .services-card {
+            background: white;
+            width: 260px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+        .services-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .services-card img {
+            width: 250px;
+            height: 200px;
+            overflow: hidden;
+            border-top-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+   
+        .services-card h3 {
+            margin: 15px 0 10px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .services-card p {
+            padding: 0 15px;
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .service-btn {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 10px 18px;
+            background: black;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .service-btn:hover {
+            background: #333;
+        }
+
+        .usp-section {
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .usp-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .usp-box {
+            background-color: white;
+            flex: 1;
+            text-align: center;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .usp-box .icon {
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .usp-box p {
+            font-weight: 600;
+            margin: 0;
+        }
+
+.service-banner {
+    background-color: #f5f5f5;
+    padding: 50px 20px;
+    margin: 40px 0;
+}
+
+.service-banner-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+
+.service-text {
+    flex: 1;
+}
+
+.service-text h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.service-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #222;
+}
+
+.service-button {
+    background-color: black;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.service-button:hover {
+    background-color: #555;
+}
+
+.service-image img {
+    width: 400px;
+    height: 200px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    object-fit: cover;
+}
+
+
+/* mobiel */
+@media (max-width: 768px) {
+    .service-banner-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+        /* CTA sectie */
+.cta-section {
+    background-color: #f5f5f5;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.cta-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cta-section h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.cta-section p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.cta-phone {
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.cta-phone i {
+    margin-right: 8px;
+    color: #000;
+}
+
+.cta-phone a {
+    color: #000;
+    text-decoration: none;
+}
+
+.cta-phone a:hover {
+    text-decoration: underline;
+}
+
+/* Knoppen */
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    background-color: black;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.cta-btn:hover {
+    background-color: #555;
+}
+
+.cta-btn-outline {
+    border: 2px solid black;
+    color: black;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.cta-btn-outline:hover {
+    background-color: black;
+    color: white;
+}
+
+
+
+
+        
+    
+
+    
+
+.footer {
+    background-color: black;
+    color: white;
+    padding: 30px 20px;
+    font-size: 14px;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 320px;
+}
+
+.footer-column {
+    flex: 1;
+}
+
+.footer-column h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.footer-column a {
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-column p {
+    white-space: nowrap;
+}
+
+/*Mobile*/
+@media (max-width: 768px) {
+    .footer-container{
+        flex-direction: column;
+        gap: 30px;
+    }
+}
+
+
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="Home.html">
+        <img src="Logo_Knol_Dienstverlening_Zwart.png" alt="Logo">
+        </a>
+    </div>
+    
+
+    <nav>
+        <ul>
+            <li><a href="Home.html">Home</a></li>
+            <li><a href="Diensten.html">Diensten</a></li>
+            <li><a href="Projecten.html">Projecten</a></li>
+            <li><a href="Over ons.html">Over ons</a> </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+        
+    </nav> 
+    
+    <div class="knop">
+        <a href="mailto:knoldienstverlening2024@gmail.com?subject=Offerte aanvraag" class="button">Offerte aanvragen</a>
+    </div>
+</header>
+
+<section class="banner">
+        <div class="banner-content">
+            <H1>Welkom op Knol Dienstverlening</H1>
+            <p><b>Vakwerk en oog voor detail</b></p>
+            <br>
+            <br>
+            <br>
+            <a href="mailto:knoldienstverlening2024@gmail.com?subject=Offerte aanvraag" class="banner-button">Vraag Offerte aan</a>
+        </div>
+      </section>
+
+<section class="intro">
+            <h2>Knol Dienstverlening</h2>
+            <p>Wij staan voor vakwerk in Bestrating, Grondwerk, Riolering en Tuinaanleg. Wij zorgen voor strak werk, netjes uitgevoerd en met oog voor detail.
+                Wij denken met je mee om jouw ideeën werkelijkheid te maken!
+            </p>
+</section>
+
+<section class="services">
+            <h2>Onze Diensten</h2>
+
+            <div class="services-container">
+                <div class="services-card">
+                    <div class="service-card-img">
+                    <img src="Extra/Bestrating.JPEG" alt="Dienst 1">
+                    </div>
+                    <h3>Bestrating</h3>
+                    <p>Een mooie bestrating maakt het verschil...</p>
+                    <a href="Diensten.html#bestrating" class="service-btn">Bekijk meer</a>
+                </div>
+
+                <div class="services-card">
+                    <div class="services-card-img">
+                    <img src="Extra/Grondwerk.JPEG" alt="Dienst 2">
+                    </div>
+                    <h3>Grondwerk</h3>
+                    <p>Goed grondwerk is de basis van elk project...</p>
+                    <a href="Diensten.html#grondwerk" class="service-btn">Bekijk meer</a>
+                </div>
+
+                <div class="services-card">
+                    <div class="services-card-img">
+                    <img src="Extra/Riolering.JPEG" alt="Dienst 3">
+                    </div>
+                    <h3>Riolering</h3>
+                    <p>Een goed functionerende riolering is essentieel voor elk terrein...</p>
+                    <a href="Diensten.html#riolering" class="service-btn">Bekijk meer</a>
+                </div>
+
+                <div class="services-card">
+                    <div class="services-card-img">
+                    <img src="Extra/Tuinaanleg.JPEG" alt="Dienst 4">
+                    </div>
+                    <h3>Tuinaanleg</h3>
+                    <p>Van strak aangelegde tuinen tot creatieve groenprojecten...</p>
+                    <a href="Diensten.html#Tuinaanleg" class="service-btn">Bekijk meer</a>
+                </div>
+
+            </div>
+</section>
+<br>
+<br>
+<br>
+<br>
+
+<section class="usp-section">
+    <div class="usp-container">
+
+        <div class="usp-box">
+            <i class="icon">🛠</i>
+            <p>Vakwerk</p>
+            </div>
+
+            <div class="usp-box">
+            <i class="icon">🤝</i>
+            <p>Betrouwbaar</p>
+            </div>
+
+            <div class="usp-box">
+            <i class="icon">✔</i>
+            <p>Kwaliteit</p>
+            </div>
+
+            <div class="usp-box">
+            <i class="icon">💡</i>
+            <p>Meedenkend</p>
+            </div>
+    </div>
+    </section>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+<section class="serice-banner">
+    <div class="service-banner-container">
+        <div class="service-text">
+            <h2>Teelaarde levering</h2>
+            <p> Voor een strak gazon of gezonde beplanting is goede grond essentieel.
+                Wij leveren teelaarde die zorgt voor een stevige en vruchtbare basis van jouw tuin of terrein.
+
+                Levering en bezorging zijn in overleg mogelijk.!</p>
+            </div>
+
+           <div class="service-image">
+            <img src="Extra/Teelaarde.JPEG" alt="Teelaarde">
+           </div>
+    </div>
+</section>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<section class="cta-section">
+    <div class="cta-container">
+
+        <h2>Wil je meer informatie of een vrijblijvende offerte?</h2>
+
+        <p>
+            Neem gerust contact met ons op. Je kunt ons bellen, mailen of het contactformulier invullen.
+        </p>
+
+        <p class="cta-phone">
+            <i class="fa-solid fa-phone"></i>
+                Bel ons:
+                <a href="tel:0610127020">06-10127020</a>
+        </p>
+
+        <div class="cta-buttons">
+            <a href="mailto:knoldienstverlening2024@gmail.com?subject=Offerte aanvraag" class="cta-btn-outline">Offerte aanvragen</a>
+            <a href="Contact.html" class="cta-btn-outline">Contactformulier</a>
+        </div>
+
+    </div>
+</section>
+<br>
+<br>
+
+
+<section class="services">
+    <h2>Recente projecten</h2>
+
+    <div class="services-container">
+        <div class="services-card">
+            <div class="services-card-img">
+                <img src="Projecten/Oprit herstraten.jpg" alt="oprit herstraten">
+            </div>
+            <h3>Oprit herstraten</h3>
+            <p>Bij dit project hebben wij een bestaande oprit opnieuw bestraat.</p>
+            <a href="Oprit.herstraten.html" class="service-btn">Bekijk meer</a>
+        </div>
+
+        <div class="services-card">
+            <div class="services-card-img">
+                <img src="Projecten/oprit bestraten - kopie.JPEG" alt="oprit bestraten">
+            </div>
+            <h3>Oprit bestaten</h3>
+            <p>Van een kale zandondergrond naar een strakke en duurzame oprit.</p>
+            <a href="Oprit.bestraten.html" class="service-btn">Bekijk meer</a>
+        </div>
+
+        <div class="services-card">
+            <div class="services-card-img">
+                <img src="Projecten/Graszoden.JPEG" alt="graszoden">
+            </div>
+            <h3>Graszoden</h3>
+            <p>Nieuwe graszoden hebben aangelegd</p>
+            <a href="Graszoden.html" class="service-btn">Bekijk meer</a>
+        </div>
+
+        <div class="services-card">
+            <div class="services-card-img">
+                <img src="Projecten/oprit nieuw bestraing - kopie.JPEG" alt="oprit bestraat">
+            </div>
+            <h3>Oprit bestraat</h3>
+            <p>Voor dit project hebben wij een nieuwe oprit aangelegd en strak bestraat.</p>
+            <a href="Oprit.nieuw.html" class="service-btn">Bekijk meer</a>
+        </div>
+    </div>
+</section>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!--kolom 1-->
+        <div class="footer-column">
+            <h3>Knol Dienstverlening</h3>
+            <p>Stationsstraat 4B</p>
+            <p>9974 SK Zoutkamp</p>
+        </div>
+
+        <!--kolom 2-->
+        <div class="footer-column middle-column">
+            <h3>&nbsp;</h3>
+            <p>Tel: 06-10127020</p>
+            <a href="mailto:knoldienstverlening2024@gmail.com">Mail: Knoldienstverlening2024@gmail.com</a>
+        </div>
+
+        <!--kolom 3-->
+    <div class="footer-column">
+            <h3>&nbsp;</h3>
+            <p>KVK: 94733295</p>
+
+            <div class="social-icons">
+             <a href="https://www.facebook.com/knoldienstverlening" target="_blank">
+            <i class="fa-brands fa-facebook"></i> 
+            </a>
+            
+
+            
+             <a href="https://www.instagram.com/knoldienstverlening" target="_blank">
+            <i class="fa-brands fa-instagram"></i> 
+            </a>
+            
+            </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
