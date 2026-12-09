@@ -128,15 +128,15 @@
 }
 
 .intro .intro-tekst {
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
-    text-align: center;
+    text-align: left;
 }
 
 .intro p {
     font-size: 17px;
     line-height: 1.7;
-    color: #222;
+    color: black;
 }
 
 .collage {
@@ -148,14 +148,15 @@
     margin: 0 auto;
 
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
 
 .collage-container img {
-    width: 100%;
-    height: 220px;
+    width: 260px;
+    height: 190px;
     object-fit: cover;
+    object-position: center 25%;
     border-radius: 10px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.15);
     transition: 0.3s ease;
@@ -183,6 +184,49 @@
     max-height: 90%;
     border-radius: 10px;
 }
+
+/* Pijltjes in de lightbox */
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.85);
+    color: black;
+    border: none;
+    font-size: 30px;
+    padding: 12px 18px;
+    cursor: pointer;
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+.lightbox-arrow:hover {
+    background: white;
+}
+
+.lightbox-prev {
+    left: 30px;
+}
+
+.lightbox-next {
+    right: 30px;
+}
+
+@media (max-width: 768px) {
+    .lightbox-arrow {
+        font-size: 22px;
+        padding: 10px 14px;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
+}
+
 
 @media (max-width: 768px) {
     .collage-container {
@@ -414,19 +458,6 @@
     </style>
 </head>
 
-<script>
-function openLightbox(img) {
-    document.getElementById("lightbox").style.display = "flex";
-    document.getElementById("lightbox-img").src = img.src;
-}
-
-function closeLightbox() {
-    document.getElementById("lightbox").style.display = "none";
-}
-</script>
-
-<body>
-
 <header>
     <div class="logo">
         <a href="Home.html">
@@ -438,7 +469,7 @@ function closeLightbox() {
         <ul>
             <li><a href="Home.html">Home</a></li>
             <li><a href="Diensten.html">Diensten</a></li>
-            <li><a href="Portfolio.html">Projecten</a></li>
+            <li><a href="Projecten.html">Projecten</a></li>
             <li><a href="Over ons.html">Over ons</a> </li>
             <li><a href="Contact.html">Contact</a></li>
         </ul>
@@ -451,35 +482,44 @@ function closeLightbox() {
 </header>
 <section class="page-banner">
         <div class="page-banner-content">
-            <h1>Hoek bestrating</h1>
+            <h1>Bestrating</h1>
         </div>
     </section>
 
 <section class="intro">
     <div class="intro-tekst">
-        <p>Bij dit project hebben wij een hoek van de tuin voorzien van nieuwe bestrating. Door de bestrating strak aan te leggen,
-             is een nette en praktische buitenruimte ontstaan die perfect aansluit bij de rest van de tuin.</p>
-            
-            <p>Met oog voor detail en een zorgvuldige afwerking hebben we gezorgd voor een duurzaam resultaat dat niet alleen 
-                functioneel is, maar ook bijdraagt aan de uitstraling van de buitenruimte.</p>
-
+        <p>Voor deze klus hebben we de bestrating gelegd. De bestrating is vakkundig, strak en netjes uitgevoerd.</p>
     </div>
 </section>
 
 <section class="collage">
     <div class="collage-container">
 
-        <img src="Bestraat hoek 1.JPEG" alt="Hoek bestrating 1" onclick="openLightbox(this)">
-        <img src="Bestraat hoek 2.JPEG" alt="Hoek bestrating 2" onclick="openLightbox(this)">
+        <img src="Project 7.JPEG" alt="Bestrating 1" onclick="openLightbox(this)">
+        <img src="Project 7 1.JPEG" alt="Bestrating 2" onclick="openLightbox(this)">
 
+  
 
     </div>
 </section>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <img id="lightbox-img">
+
+    <button class="lightbox-arrow lightbox-prev"
+        onclick="vorigeFoto(event)">
+        &#10094;
+    </button>
+
+    <img id="lightbox-img" onclick="event.stopPropagation()">
+
+    <button class="lightbox-arrow lightbox-next"
+        onclick="volgendeFoto(event)">
+        &#10095;
+    </button>
+
 </div>
+
 <br>
 <br>
 <br>
@@ -600,6 +640,71 @@ function closeLightbox() {
     </div>
 </footer>
 
+<script>
+let huidigeFoto = 0;
+
+const fotos = document.querySelectorAll(".collage-container img");
+
+function openLightbox(img) {
+    huidigeFoto = Array.from(fotos).indexOf(img);
+    toonFoto();
+
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function toonFoto() {
+    const afbeelding = fotos[huidigeFoto];
+
+    document.getElementById("lightbox-img").src = afbeelding.src;
+    document.getElementById("lightbox-img").alt = afbeelding.alt;
+}
+
+function volgendeFoto(event) {
+    event.stopPropagation();
+
+    huidigeFoto++;
+
+    if (huidigeFoto >= fotos.length) {
+        huidigeFoto = 0;
+    }
+
+    toonFoto();
+}
+
+function vorigeFoto(event) {
+    event.stopPropagation();
+
+    huidigeFoto--;
+
+    if (huidigeFoto < 0) {
+        huidigeFoto = fotos.length - 1;
+    }
+
+    toonFoto();
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+    const lightbox = document.getElementById("lightbox");
+
+    if (lightbox.style.display === "flex") {
+        if (event.key === "ArrowRight") {
+            volgendeFoto(event);
+        }
+
+        if (event.key === "ArrowLeft") {
+            vorigeFoto(event);
+        }
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    }
+});
+</script>
 
 </body>
 </html>

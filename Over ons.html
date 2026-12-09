@@ -124,11 +124,53 @@
         margin: 0;
         }
 
+
+/* Golvende banner overgang */
+.banner-overgang {
+    position: relative;
+    width: 100%;
+    height: 110px;
+    margin-top: -65px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.banner-overgang svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Tekst dichter bij de golf */
 .about-container {
-    max-width: 900px;
+    padding-top: 20px;
+}
+
+.klinkers {
+    position: absolute;
+    right: 30px;
+    top: 10px;
+    z-index: 10;
+    display: flex;
+    gap: 5px;
+}
+
+.klinker {
+    width: 65px;
+    height: 35px;
+    background-image: url("extra/Klinker.JPEG");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid #858b92;
+    border-radius: 3px;
+}
+
+
+.about-container {
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 60px 20px;
-    text-align: center;
+    padding: 20px 20px 60px;
+    text-align: left;
 
     display: flex;
     flex-direction: column;
@@ -140,7 +182,7 @@
 .about-text p {
     font-size: 16px;
     line-height: 1.6;
-    color: #222;
+    color: black;
 }
 
 .about-image {
@@ -151,7 +193,7 @@
 }
 
 .about-image img {
-    width: 400px;
+    width: 300px;
     max-width: 100%;
     border-radius: 10px;
 }
@@ -417,11 +459,46 @@
 
 </header>
 
+
 <section class="page-banner">
-        <div class="page-banner-content">
-            <h1>Over ons</h1>
-        </div>
-    </section>
+    <div class="page-banner-content">
+        <h1>Over ons</h1>
+    </div>
+</section>
+
+
+<!-- Golvende overgang met bestrating -->
+<div class="banner-overgang">
+    <svg viewBox="0 0 1440 150"
+         preserveAspectRatio="none"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Witte golf -->
+        <path
+            d="M0 45
+               C250 130, 450 5, 720 55
+               S1150 115, 1440 20
+               L1440 150
+               L0 150 Z"
+            fill="#ffffff"/>
+
+        <!-- Donkerblauwe accentlijn -->
+        <path
+            d="M0 45
+               C250 130, 450 5, 720 55
+               S1150 115, 1440 20"
+            fill="none"
+            stroke="black"
+            stroke-width="4"/>
+    </svg>
+
+    <div class="klinkers">
+    <div class="klinker klinker1"></div>
+    <div class="klinker klinker2"></div>
+    <div class="klinker klinker3"></div>
+    <div class="klinker klinker4"></div>
+</div>
+</div>
 
 
     <section class="about">
@@ -450,6 +527,7 @@
         <div class="about-image">
             <img src="Extra/Auto.JPEG" alt="Over ons foto">
             <img src="Extra/Shovel.JPEG" alt="Over ons foto">
+            <img src="Extra/Sloophamer 1.JPEG" alt="Over ons foto">
         </div>
 
 
