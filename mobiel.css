@@ -34,7 +34,7 @@
     }
 
     .logo {
-        width: 100%;
+        width: 20%;
         margin: 0;
         padding: 0;
         text-align: center;
@@ -45,14 +45,14 @@
         transform: none;
         display: block;
         width: auto;
-        height: 35px;
-        max-width: 130px;
+        height: 15px;
+        max-width: 50px;
         object-fit: contain;
         margin: 0 auto;
     }
 
     nav {
-        width: 100%;
+        width: 20%;
         margin: 0;
         padding: 0;
     }
