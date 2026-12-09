@@ -22,40 +22,69 @@
 
     /* HEADER EN MENU */
     header {
+        width: 100%;
         height: auto;
         min-height: 0;
-        padding: 15px;
+        padding: 8px 12px;
         display: flex;
         flex-direction: column;
-        gap: 15px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: center;
     }
 
     .logo img {
         position: static;
         transform: none;
         display: block;
-        height: 50px;
         width: auto;
+        height: 35px;
+        max-width: 130px;
+        object-fit: contain;
         margin: 0 auto;
     }
 
     nav {
-        margin: 0;
         width: 100%;
+        margin: 0;
+        padding: 0;
     }
 
     nav ul {
         display: flex;
+        flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 12px 18px;
+        align-items: center;
+        gap: 6px 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    nav li {
+        margin: 0;
+        padding: 0;
     }
 
     nav a {
-        font-size: 14px;
+        display: block;
+        font-size: 12px;
+        line-height: 1.4;
+        padding: 4px 2px;
+        white-space: nowrap;
     }
 
     .knop {
+        margin: 0;
+        padding: 0;
         text-align: center;
     }
 
@@ -63,8 +92,11 @@
         position: static;
         display: inline-block;
         transform: none;
+        font-size: 12px;
+        padding: 7px 12px;
         margin: 0;
     }
+
 
 
     /* HOMEPAGINA */
