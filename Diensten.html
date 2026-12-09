@@ -61,6 +61,23 @@
             color: #000;
         }
 
+
+nav a.active {
+    position: relative;
+}
+
+nav a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 100%;
+    height: 2px;
+    background-color: black;
+    border-radius: 2px;
+}
+
+
          .button {
             position: absolute;
             right: 50px;
@@ -79,49 +96,71 @@
             background-color: #555;
         }
 
-        /*page banner*/
-        .page-banner {
-            width: 100%;
-            height: 160px;
-            background-image: url(Extra/Banner\ paginas.JPEG);
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            align-items: center;
-            position: relative;
+    .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 210px;
 
-        }
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(0, 0, 0, 0.65)
+        ),
+        url("extra/Graaf.jpg");
 
-        .page-banner::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.35);
-            z-index: 1;
-        }
+    background-size: cover;
+    background-position: center;
 
-        /* Content in de banner */
-        .page-banner-content {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding-left: 40px; /* zelfde uitlijning als header */
-        position: relative;
-        z-index: 2;
-        color: white;
+    /* Hoekig graafeffect */
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 72%,
+        94% 68%,
+        90% 78%,
+        84% 73%,
+        79% 88%,
+        73% 80%,
+        66% 94%,
+        59% 84%,
+        51% 91%,
+        43% 85%,
+        35% 91%,
+        27% 81%,
+        20% 87%,
+        12% 79%,
+        6% 85%,
+        0 78%
+    );
+}
 
-        }
+.hero-content {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    transform: translateY(-10px);
+}
 
-        /* Titel in de zwarte balk */
-        .page-banner h1 {
-        color: white;
-        font-size: 42px;
-        font-weight: 700;
-        margin: 0;
-        }
+.hero-content h1 {
+    color: white;
+    font-size: 38px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Mobiele weergave */
+@media (max-width: 768px) {
+    .hero-banner {
+        height: 180px;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+}
+
+
 
     .intro-container {
     padding: 30px 20px 10px;
@@ -140,7 +179,7 @@
 
 .container {
     max-width: 1100px;
-    margin: 0 auto;
+    margin: 30px auto 0;
     padding: 20px;
 }
 
@@ -270,12 +309,12 @@
 }
 
 .service-text h2 {
-    font-size: 28px;
+    font-size: 32px;
     margin-bottom: 10px;
 }
 
 .service-text p {
-    font-size: 16px;
+    font-size: 18px;
     line-height: 1.6;
     color: black;
 }
@@ -334,7 +373,7 @@
 .cta-section p {
     font-size: 18px;
     line-height: 1.6;
-    color: #333;
+    color: black;
     margin-bottom: 15px;
 }
 
@@ -438,6 +477,17 @@
     }
 }
 
+
+/* Copyright onderaan de website */
+.copyright {
+    background-color: black;
+    color: white;
+    text-align: center;
+    padding: 18px 15px;
+    font-size: 13px;
+    border-top: 1px solid #444;
+}
+
 </style>
 </head>
 <body>
@@ -452,7 +502,7 @@
     <nav>
         <ul>
             <li><a href="Home.html">Home</a></li>
-            <li><a href="Diensten.html">Diensten</a></li>
+            <li><a href="Diensten.html" class="active">Diensten</a></li>
             <li><a href="Projecten.html">Projecten</a></li>
             <li><a href="Over ons.html">Over ons</a> </li>
             <li><a href="Contact.html">Contact</a></li>
@@ -465,8 +515,8 @@
 
 
 </header>
-<section class="page-banner">
-        <div class="page-banner-content">
+<section class="hero-banner">
+        <div class="hero-content">
             <h1>Diensten</h1>
         </div>
     </section>
@@ -548,6 +598,7 @@
             </div>
         </div>
     </section>
+    <br>
 
     <section class="serice-banner">
     <div class="service-banner-container">
@@ -565,7 +616,8 @@
     </div>
 </section>
 <br>
-
+<br>
+<br>
 
 <section class="usp-section">
     <div class="usp-container">
@@ -684,7 +736,10 @@
         </div>
     </div>
 </footer>
-
+ <!-- Copyright -->
+    <div class="copyright">
+        © 2026 Knol Dienstverlening. Alle rechten voorbehouden.
+    </div>
 
 </body>
 </html>
