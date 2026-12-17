@@ -314,6 +314,10 @@
     .recent-projects .services-card {
         width: 100%;
         min-width: 0;
+        max-width: none;
+        margin: 0;
+        padding-bottom: 12px;
+        border-radius: 8px;
     }
 
     .recent-projects .services-card img {
