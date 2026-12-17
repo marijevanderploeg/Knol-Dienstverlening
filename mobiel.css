@@ -7,7 +7,18 @@
 .mobile-menu-toggle {
     display: none;
 }
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 768px)
+/* Recente projecten op desktop: vier naast elkaar */
+.recent-projects .services-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.recent-projects .services-card {
+    width: 100%;
+    min-width: 0;
+} {
 
     /* ALGEMEEN */
     * {
