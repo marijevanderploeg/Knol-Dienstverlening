@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mijn Website</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="mobiel.css">
+    
 
     <style>
         body {
@@ -573,6 +573,7 @@ nav a.active::after {
 
 
     </style>
+    <link rel="stylesheet" href="mobiel.css">
 </head>
 
 <header>
@@ -581,6 +582,14 @@ nav a.active::after {
         <img src="Logo_Knol_Dienstverlening_Zwart.png" alt="Logo">
         </a>
     </div>
+
+    <button class="mobile-menu-toggle"
+    aria-label="Menu openen"
+    aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
 
     <nav>
         <ul>
@@ -900,6 +909,18 @@ document.addEventListener("keydown", function(event) {
     <div class="copyright">
         © 2026 Knol Dienstverlening. Alle rechten voorbehouden.
     </div>
+
+    <script>
+const menuButton = document.querySelector('.mobile-menu-toggle');
+const header = document.querySelector('header');
+
+if (menuButton && header) {
+    menuButton.addEventListener('click', function() {
+        const isOpen = header.classList.toggle('menu-open');
+        menuButton.setAttribute('aria-expanded', isOpen);
+    });
+}
+</script>
 
 </body>
 </html>
