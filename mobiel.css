@@ -1,13 +1,13 @@
-
 /* ==================================================
    KNOL DIENSTVERLENING
    COMPLETE MOBIELE STYLESHEET
    Mobiele telefoons en kleine tablets
    ================================================== */
+
 .mobile-menu-toggle {
     display: none;
 }
-@media screen and (max-width: 768px)
+
 /* Recente projecten op desktop: vier naast elkaar */
 .recent-projects .services-container {
     display: grid;
@@ -18,7 +18,10 @@
 .recent-projects .services-card {
     width: 100%;
     min-width: 0;
-} {
+}
+
+/* Mobiele instellingen */
+@media screen and (max-width: 768px) {}
 
     /* ALGEMEEN */
     * {
@@ -684,5 +687,3 @@
     a {
         -webkit-tap-highlight-color: transparent;
     }
-
-}
