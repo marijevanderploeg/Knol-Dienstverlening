@@ -21,7 +21,7 @@
 }
 
 /* Mobiele instellingen */
-@media screen and (max-width: 768px) {}
+@media screen and (max-width: 768px) {
 
     /* ALGEMEEN */
     * {
@@ -687,3 +687,4 @@
     a {
         -webkit-tap-highlight-color: transparent;
     }
+}
